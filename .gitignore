@@ -1,2 +1,4 @@
 node_modules
-brainrots.db
+*.db
+*.db-shm
+*.db-wal
