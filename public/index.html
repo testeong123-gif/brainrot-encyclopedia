@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brainrot Encyclopedia - Kick a Lucky Block</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="particles"></div>
+
+<div id="splash">
+  <div class="splash-bg"></div>
+  <div class="splash-content">
+    <div class="splash-crate" id="splash-crate">
+      <div class="crate-front">
+        <div class="crate-question">?</div>
+      </div>
+    </div>
+    <div class="splash-title">
+      <h1 class="splash-h1">Brainrot Encyclopedia</h1>
+      <p class="splash-p">Kick a Lucky Block</p>
+    </div>
+  </div>
+  </div>
+
+<div id="app" style="opacity:0">
+  <header class="header glass">
+    <div class="header-left">
+      <div class="logo-mini">🧠</div>
+      <h1 class="game-title">Brainrot Encyclopedia</h1>
+    </div>
+    <div class="header-center">
+      <span class="subtitle-header">Kick a Lucky Block</span>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <nav class="sidebar glass">
+      <button class="nav-btn active" data-page="catalog">
+        <span>📖</span>
+        <span>Catálogo</span>
+      </button>
+      <button class="nav-btn" data-page="mutations">
+        <span>⚡</span>
+        <span>Mutações</span>
+      </button>
+      <button class="nav-btn" data-page="calculator">
+        <span>💰</span>
+        <span>Calculadora</span>
+      </button>
+      <button class="nav-btn" data-page="about">
+        <span>ℹ️</span>
+        <span>Sobre</span>
+      </button>
+    </nav>
+
+    <div class="pages-container">
+
+      <!-- CATÁLOGO -->
+      <div id="page-catalog" class="page active">
+        <div class="catalog-header">
+          <h2 class="page-title">📖 Catálogo de Brainrots</h2>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Buscar brainrot...">
+          </div>
+        </div>
+        <div class="rarity-filters" id="rarity-filters"></div>
+        <div class="stats-bar glass">
+          <span id="stats-count">Carregando...</span>
+        </div>
+        <div class="brainrot-grid" id="brainrot-grid">
+          <div class="empty-state">Carregando...</div>
+        </div>
+      </div>
+
+      <!-- MUTAÇÕES -->
+      <div id="page-mutations" class="page">
+        <h2 class="page-title">⚡ Mutações</h2>
+        <div class="mutations-content" id="mutations-content">
+          <div class="empty-state">Carregando...</div>
+        </div>
+      </div>
+
+      <!-- CALCULADORA -->
+      <div id="page-calculator" class="page">
+        <h2 class="page-title">💰 Calculadora de Preços</h2>
+        <p class="calc-subtitle">Escolha um brainrot, nível e mutação para calcular o valor</p>
+        <div class="calculator-box glass">
+          <div class="calc-section">
+            <label class="calc-label">🧠 Brainrot</label>
+            <div class="brainrot-search" id="brainrot-search">
+              <div class="brainrot-search-field">
+                <span class="brainrot-search-icon">🔍</span>
+                <input type="text" id="brainrot-search-input" placeholder="Digite o nome do brainrot..." autocomplete="off">
+                <button class="brainrot-clear" id="brainrot-clear" style="display:none">✕</button>
+              </div>
+              <div class="brainrot-dropdown" id="brainrot-dropdown"></div>
+            </div>
+            <div class="brainrot-preview" id="brainrot-preview" style="display:none">
+              <div class="brainrot-preview-info">
+                <span class="brainrot-preview-emoji" id="bp-emoji">🧠</span>
+                <div>
+                  <div class="brainrot-preview-name" id="bp-name">Nome</div>
+                  <span class="brainrot-preview-rarity" id="bp-rarity">Rarity</span>
+                </div>
+              </div>
+              <div class="brainrot-preview-price">
+                <span class="bp-price-label">Base</span>
+                <span class="bp-price-value" id="bp-price">$0/s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-section">
+            <label class="calc-label">📊 Nível <span class="level-max">(1 — 75)</span></label>
+            <div class="level-row">
+              <input type="range" id="level-slider" class="level-slider" min="1" max="75" value="1" step="1">
+              <div class="level-display">
+                <span class="level-value" id="level-value">1</span>
+                <button class="level-btn" id="level-down">−</button>
+                <button class="level-btn" id="level-up">+</button>
+              </div>
+            </div>
+            <div class="level-mult-info" id="level-mult-info">×1.00 (nível base)</div>
+          </div>
+
+          <div class="calc-section">
+            <label class="calc-label">⚡ Mutação <span class="mut-optional">(opcional)</span></label>
+            <div class="mutation-pills" id="mutation-pills"></div>
+          </div>
+
+          <div class="calc-result" id="calc-result">
+            <div class="calc-result-placeholder">Selecione um brainrot, nível e mutação</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOBRE -->
+      <div id="page-about" class="page">
+        <h2 class="page-title">ℹ️ Sobre</h2>
+        <div class="about-content glass">
+          <div class="about-icon">🧠</div>
+          <h3>Brainrot Encyclopedia</h3>
+          <p>Enciclopédia completa de todos os brainrots do jogo <strong>Kick a Lucky Block</strong> do Roblox.</p>
+          <p>Consulte raridades, preços base e simule os preços com todas as mutações disponíveis.</p>
+          <div class="about-stats" id="about-stats"></div>
+          <p class="about-footer">Dados atualizados conforme a versão mais recente do jogo.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div id="brainrot-modal" class="modal-overlay" style="display:none">
+  <div class="modal-content glass">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-header" id="modal-header">
+      <div class="modal-emoji" id="modal-emoji">🧠</div>
+      <div>
+        <h2 class="modal-name" id="modal-name">Nome</h2>
+        <span class="modal-rarity" id="modal-rarity">Raridade</span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-price-box glass">
+        <span class="modal-price-label">Preço Base</span>
+        <span class="modal-price-value" id="modal-price">$0/s</span>
+      </div>
+      <h3 class="mutations-title">Preços com Mutações</h3>
+      <div class="mutations-table-wrap">
+        <table class="mutations-table" id="mutations-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Multiplicador</th>
+              <th>Preço /s</th>
+              <th>Tipo</th>
+              <th>Chance</th>
+            </tr>
+          </thead>
+          <tbody id="mutations-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
